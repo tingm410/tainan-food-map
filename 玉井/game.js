@@ -775,3 +775,38 @@ function finishRegionAndReturnMap() {
     resetBookPage();
     document.getElementById('historyBookModal').classList.add('active');
 }
+
+window.addEventListener('load', () => {
+    const urls = new Set([
+        '背景/街道.png',
+        '背景/芒果園新版.png',
+        '劇情/冰店.png',
+        '劇情/芒果冰.png',
+        '劇情/芒果冰店長.png',
+        '劇情/芒果冰店長_差分.png',
+        '劇情/車票_新化.png',
+        '水果關卡/芒果.png',
+        '水果關卡/草莓.png',
+        '水果關卡/香蕉.png',
+        '水果關卡/葡萄.png',
+        '水果關卡/蘋果.png',
+        '水果關卡/生命數.png',
+        '水果關卡/貓咪上.png',
+        '水果關卡/貓咪下.png'
+    ]);
+    storyScript.forEach(step => {
+        if (step.marukoImg) urls.add(step.marukoImg);
+        if (step.charImg) urls.add(step.charImg);
+        if (step.bgImg) urls.add(step.bgImg);
+        if (Array.isArray(step.choices)) {
+            step.choices.forEach(c => { if (c.marukoImg) urls.add(c.marukoImg); });
+        }
+    });
+    setTimeout(() => {
+        urls.forEach(src => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+        });
+    }, 150);
+});

@@ -1111,3 +1111,41 @@ function showRewardModal(type) {
         }, "劇情/車票.png");
     }
 }
+
+window.addEventListener('load', () => {
+    const urls = new Set([
+        '劇情/車票.png',
+        '地瓜田/鏟子.png',
+        '地瓜田/剛拔出來的地瓜.png',
+        '地瓜田/髒掉的地瓜.png',
+        '地瓜田/生地瓜.png',
+        '地瓜田/洗具刷子.png',
+        '地瓜田/過程2.png',
+        '地瓜田/過程2背面.png',
+        '地瓜田/過程3.png',
+        '地瓜田/過程3背面.png',
+        '地瓜田/過程4背面.png',
+        '地瓜田/熟地瓜背面.png',
+        '地瓜田/烤焦地瓜.png',
+        '地瓜田/烤焦地瓜_背面.png',
+        '地瓜田/撥開的地瓜.png'
+    ]);
+    storyScript.forEach(step => {
+        if (step.marukoImg) urls.add(step.marukoImg);
+        if (step.managerImg) urls.add(step.managerImg);
+        if (step.propImg) urls.add(step.propImg);
+        if (Array.isArray(step.choices)) {
+            step.choices.forEach(c => {
+                if (c.marukoImg) urls.add(c.marukoImg);
+                if (c.managerImg) urls.add(c.managerImg);
+            });
+        }
+    });
+    setTimeout(() => {
+        urls.forEach(src => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+        });
+    }, 150);
+});

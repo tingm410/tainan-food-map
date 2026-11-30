@@ -1139,3 +1139,23 @@ function finishCurrentPomelo() {
         );
     }
 }
+
+window.addEventListener('load', () => {
+    const urls = new Set([
+        '劇情/文旦.png',
+        '劇情/柚香印票機.png',
+        '劇情/示範一下.png',
+        '劇情/再示範一下.png'
+    ]);
+    CRAYONS.forEach(c => urls.add(c.img));
+    Object.values(MARUKO_EXPR).forEach(src => urls.add(src));
+    Object.values(MANAGER_EXPR).forEach(src => urls.add(src));
+    MADOU_STAGES.forEach(s => urls.add(s.cardImg));
+    setTimeout(() => {
+        urls.forEach(src => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+        });
+    }, 150);
+});

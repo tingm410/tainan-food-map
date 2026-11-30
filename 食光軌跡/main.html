@@ -305,6 +305,22 @@
         });
 
         renderMap();
+
+        window.addEventListener('load', () => {
+            const firstStageAssets = [
+                '../玉井/歷史書/歷史書.png',
+                '../玉井/歷史書/歷史書_玉井(去背).png',
+                '../玉井/歷史書/歷史書內頁_農民的好芒果(去背).png',
+                '../玉井/歷史書/歷史書內頁_芒果加工品(去背).png'
+            ];
+            setTimeout(() => {
+                firstStageAssets.forEach(src => {
+                    const img = new Image();
+                    img.decoding = 'async';
+                    img.src = src;
+                });
+            }, 300);
+        });
     </script>
 </body>
 </html>
